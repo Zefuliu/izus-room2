@@ -1,0 +1,4 @@
+# Izu Netlify connectivity probe
+Upload the extracted contents to the root of a private GitHub repository. Import the repository in Netlify. No build command is needed; netlify.toml specifies the publish and functions directories.
+In Netlify environment variables (Functions scope), set PROBE_TOKEN to a strong unique random password, and DEEPSEEK_API_KEY and/or OPENAI_API_KEY to provider keys. Never commit these values. Optional DEEPSEEK_MODEL and OPENAI_MODEL override the defaults; verify model IDs in your provider account. Redeploy after configuration.
+Open the deployed URL, enter the probe token, and run Health, Network, DeepSeek and OpenAI. Provider tests make actual paid API calls. A 200 with success true and model text establishes live connectivity. Missing keys are reported without making calls. Remove the probe when finished. This is not the game or a production authentication system.
